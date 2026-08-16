@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Layout Designer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Room Layout Designer</h1>
+  <div class="topbar-actions">
+    <button id="btn-zoom-out" class="icon" title="Zoom out">&minus;</button>
+    <span id="zoom-label" class="zoom-label">100%</span>
+    <button id="btn-zoom-in" class="icon" title="Zoom in">+</button>
+    <button id="btn-fit" class="ghost">Fit</button>
+    <span class="divider"></span>
+    <label class="check"><input type="checkbox" id="opt-grid" checked> Grid</label>
+    <label class="check"><input type="checkbox" id="opt-snap" checked> Snap</label>
+    <span class="divider"></span>
+    <button id="btn-export" class="ghost">Export</button>
+    <button id="btn-import" class="ghost">Import</button>
+    <button id="btn-clear" class="ghost danger">Clear</button>
+    <input type="file" id="file-import" accept="application/json" hidden>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ---------------- Left sidebar ---------------- -->
+  <aside class="sidebar">
+
+    <section class="panel">
+      <h2>Room</h2>
+      <div class="row two">
+        <label>Width
+          <input type="text" id="room-w" value="12' 0&quot;">
+        </label>
+        <label>Depth
+          <input type="text" id="room-d" value="14' 0&quot;">
+        </label>
+      </div>
+      <p class="hint">Accepts <code>12' 6"</code>, <code>12.5ft</code>, or <code>150</code> (inches).</p>
+      <p class="stat" id="room-area"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Add furniture</h2>
+      <div class="row">
+        <label>Preset
+          <select id="preset"></select>
+        </label>
+      </div>
+      <div class="row three">
+        <label>Name<input type="text" id="add-name" placeholder="Sofa"></label>
+        <label>Width<input type="text" id="add-w" value="84"></label>
+        <label>Depth<input type="text" id="add-d" value="36"></label>
+      </div>
+      <div class="row two btns">
+        <button id="btn-add" class="primary">Add furniture</button>
+        <button id="btn-add-rug" class="ghost">Add rug</button>
+      </div>
+      <p class="hint">Rugs always render beneath furniture.</p>
+    </section>
+
+    <section class="panel" id="props-panel" hidden>
+      <h2>Selected <span id="props-kind" class="tag"></span></h2>
+      <div class="row">
+        <label>Name<input type="text" id="p-name"></label>
+      </div>
+      <div class="row two">
+        <label>Width<input type="text" id="p-w"></label>
+        <label>Depth<input type="text" id="p-d"></label>
+      </div>
+      <div class="row three">
+        <label>X<input type="text" id="p-x"></label>
+        <label>Y<input type="text" id="p-y"></label>
+        <label>Rotation<input type="number" id="p-rot" step="1"></label>
+      </div>
+      <div class="row two">
+        <label>Color<input type="color" id="p-color"></label>
+        <label>Layer
+          <select id="p-type">
+            <option value="furniture">Furniture</option>
+            <option value="rug">Rug</option>
+          </select>
+        </label>
+      </div>
+      <div class="row btns wrap">
+        <button id="btn-rot-l" class="ghost" title="Rotate 90&deg; left">&#8630; 90&deg;</button>
+        <button id="btn-rot-r" class="ghost" title="Rotate 90&deg; right">&#8631; 90&deg;</button>
+        <button id="btn-center" class="ghost">Center</button>
+        <button id="btn-dup" class="ghost">Duplicate</button>
+        <button id="btn-front" class="ghost">Front</button>
+        <button id="btn-back" class="ghost">Back</button>
+        <button id="btn-del" class="ghost danger">Delete</button>
+      </div>
+    </section>
+
+    <section class="panel grow">
+      <h2>Items <span id="item-count" class="tag"></span></h2>
+      <ul id="item-list" class="item-list"></ul>
+    </section>
+
+    <section class="panel keys">
+      <h2>Shortcuts</h2>
+      <dl>
+        <dt>Drag</dt><dd>Move item</dd>
+        <dt>Arrows</dt><dd>Nudge 1&Prime; (Shift: 6&Prime;)</dd>
+        <dt>R / Shift+R</dt><dd>Rotate &plusmn;15&deg;</dd>
+        <dt>Alt</dt><dd>Hold to bypass snapping</dd>
+        <dt>Ctrl+D</dt><dd>Duplicate</dd>
+        <dt>Del</dt><dd>Delete</dd>
+      </dl>
+    </section>
+
+  </aside>
+
+  <!-- ---------------- Canvas ---------------- -->
+  <div class="stage" id="stage">
+    <div class="stage-inner" id="stage-inner">
+      <div class="dim-label dim-top" id="dim-top"></div>
+      <div class="dim-label dim-left" id="dim-left"></div>
+      <div class="room" id="room"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
