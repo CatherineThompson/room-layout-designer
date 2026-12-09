@@ -165,7 +165,8 @@ input[type="color"] {
   border-bottom: 1px solid var(--line);
 }
 
-.panel.grow { flex: 1; min-height: 120px; }
+/* Shrink 0: a shrinking Items panel lets #item-list overflow onto Shortcuts. */
+.panel.grow { flex: 1 0 auto; min-height: 120px; }
 
 .panel h2 {
   font-size: 11px;
