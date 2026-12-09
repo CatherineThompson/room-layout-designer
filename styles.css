@@ -9,8 +9,48 @@
   --danger: #c8372d;
   --floor: #fbf8f3;
   --wall: #33393f;
+  --hover: #f4f6f9;
+  --active: #e9edf3;
+  --on-accent: #fff;
+  --accent-hover: #2560e0;
+  --danger-soft: #fdf0ef;
+  --danger-line: #f0c4c0;
+  --field: #fff;
+  --chip: #f1f3f7;
+  --gridline: rgba(51,57,63,.09);
+  --readout-bg: rgba(29,35,48,.92);
+  --readout-ink: #fff;
+  /* Handles sit on item colours, which don't follow the theme, so they stay white in dark mode too. */
+  --handle: #fff;
   --radius: 8px;
   --shadow: 0 1px 2px rgba(20,28,44,.06), 0 4px 12px rgba(20,28,44,.06);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181e;
+    --panel: #1e222a;
+    --ink: #e6e9ef;
+    --muted: #9aa3b5;
+    --line: #646d80;
+    --accent-soft: #24365c;
+    --danger: #ff7b72;
+    /* Floor lighter than the stage and wall lighter again, so the room reads against the dark page. */
+    --floor: #333945;
+    --wall: #8a93a3;
+    --hover: #272c35;
+    --active: #313743;
+    --danger-soft: #3a2224;
+    --danger-line: #9b4d47;
+    --field: #171a20;
+    --chip: #2a2f39;
+    --gridline: rgba(255,255,255,.08);
+    /* Light tooltip so it stands out over both the dark stage and the dark floor. */
+    --readout-bg: rgba(226,231,239,.95);
+    --readout-ink: #1d2330;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 12px rgba(0,0,0,.3);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -93,20 +133,20 @@ button {
   transition: background .12s, border-color .12s;
 }
 
-button:hover { background: #f4f6f9; }
-button:active { background: #e9edf3; }
+button:hover { background: var(--hover); }
+button:active { background: var(--active); }
 
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 550;
 }
 
-button.primary:hover { background: #2560e0; }
+button.primary:hover { background: var(--accent-hover); }
 
 button.danger { color: var(--danger); }
-button.danger:hover { background: #fdf0ef; border-color: #f0c4c0; }
+button.danger:hover { background: var(--danger-soft); border-color: var(--danger-line); }
 
 button.icon {
   width: 28px;
@@ -123,7 +163,7 @@ select {
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--field);
   color: var(--ink);
 }
 
@@ -138,7 +178,7 @@ input[type="color"] {
   padding: 2px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--field);
   cursor: pointer;
 }
 
@@ -212,7 +252,7 @@ label input, label select { margin-top: 3px; }
 }
 
 .hint code {
-  background: #f1f3f7;
+  background: var(--chip);
   padding: 1px 4px;
   border-radius: 3px;
   font-size: 10.5px;
@@ -230,7 +270,7 @@ label input, label select { margin-top: 3px; }
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 20px;
-  background: #f1f3f7;
+  background: var(--chip);
   color: var(--muted);
   text-transform: none;
   letter-spacing: 0;
@@ -253,7 +293,7 @@ label input, label select { margin-top: 3px; }
   cursor: pointer;
 }
 
-.item-list li:hover { background: #f4f6f9; }
+.item-list li:hover { background: var(--hover); }
 .item-list li.sel { background: var(--accent-soft); }
 
 .item-list .swatch {
@@ -337,8 +377,8 @@ label input, label select { margin-top: 3px; }
 
 .room.grid {
   background-image:
-    linear-gradient(to right, rgba(51,57,63,.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(51,57,63,.09) 1px, transparent 1px);
+    linear-gradient(to right, var(--gridline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gridline) 1px, transparent 1px);
   background-position: 0 0;
 }
 
@@ -435,7 +475,7 @@ label input, label select { margin-top: 3px; }
 .handle {
   position: absolute;
   display: none;
-  background: #fff;
+  background: var(--handle);
   border: 1.5px solid var(--accent);
   box-shadow: 0 1px 3px rgba(0,0,0,.2);
 }
@@ -478,8 +518,8 @@ label input, label select { margin-top: 3px; }
   z-index: 999;
   padding: 3px 7px;
   border-radius: 5px;
-  background: rgba(29,35,48,.92);
-  color: #fff;
+  background: var(--readout-bg);
+  color: var(--readout-ink);
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;

@@ -36,6 +36,9 @@ never cover a chair no matter what order things were added in. Any item can be s
 between furniture and rug with the *Layer* dropdown. *Front* / *Back* reorder an item
 within its own layer.
 
+**Dark mode** — the app follows the system or browser dark mode setting
+(`prefers-color-scheme`); there is no in-app toggle. Item colours stay the same in both themes.
+
 ## Shortcuts
 
 | Key | Action |
@@ -57,5 +60,5 @@ writes a `room-layout.json` you can keep or share; **Import** reads one back.
 | File | Contents |
 | --- | --- |
 | `index.html` | Markup — toolbar, sidebar panels, stage |
-| `styles.css` | All styling |
+| `styles.css` | All styling, including the dark theme |
 | `app.js` | State, unit parsing, geometry, drag/rotate/resize, persistence |
